@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nagrik AI — Your Government, Understood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1F33;
+    --ink-soft:#14304D;
+    --teal:#0E6E8C;
+    --teal-light:#43A7C2;
+    --marigold:#F2A93B;
+    --marigold-deep:#D98B12;
+    --paper:#EEF3F1;
+    --paper-2:#FFFFFF;
+    --line:#D8E2E2;
+    --text:#122335;
+    --muted:#5B7280;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'IBM Plex Sans', sans-serif;
+    color:var(--text);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Fraunces', serif; margin:0; line-height:1.08;}
+  a{color:inherit;}
+  .wrap{max-width:1140px; margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--teal); font-weight:500;
+  }
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(238,243,241,0.88); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:68px;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Fraunces', serif; font-weight:700; font-size:20px; color:var(--ink);}
+  .brand .seal{
+    width:30px; height:30px; border-radius:50%;
+    background:var(--ink); color:var(--marigold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-size:15px; font-weight:700;
+    border:2px solid var(--marigold);
+  }
+  .navlinks{display:flex; gap:32px; font-size:14px; font-weight:500;}
+  .navlinks a{text-decoration:none; color:var(--muted);}
+  .navlinks a:hover{color:var(--ink);}
+  .cta-btn{
+    background:var(--ink); color:#fff; border:none; padding:11px 20px;
+    border-radius:999px; font-family:'IBM Plex Sans'; font-weight:600; font-size:14px;
+    cursor:pointer; text-decoration:none; display:inline-block;
+  }
+  .cta-btn.marigold{background:var(--marigold); color:var(--ink);}
+  .cta-btn:hover{opacity:.9;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:84px 0 60px; position:relative; overflow:hidden;}
+  .hero .wrap{display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;}
+  .hero h1{font-size:52px; color:var(--ink); font-weight:600; letter-spacing:-0.01em;}
+  .hero h1 em{font-style:italic; color:var(--teal);}
+  .hero p.lede{font-size:17px; color:var(--muted); max-width:460px; margin:20px 0 30px; line-height:1.6;}
+  .hero-actions{display:flex; gap:14px; align-items:center;}
+  .hero-actions .link-btn{font-size:14px; font-weight:600; color:var(--ink); text-decoration:none; border-bottom:2px solid var(--marigold); padding-bottom:2px;}
+
+  .stat-row{display:flex; gap:36px; margin-top:44px;}
+  .stat-row div b{display:block; font-family:'Fraunces', serif; font-size:26px; color:var(--ink);}
+  .stat-row div span{font-size:12px; color:var(--muted);}
+
+  /* ---------- Phone / chat card ---------- */
+  .device{
+    background:var(--paper-2); border-radius:22px; border:1px solid var(--line);
+    box-shadow:0 30px 60px -30px rgba(11,31,51,0.35);
+    padding:0; overflow:hidden; position:relative;
+  }
+  .device::after{
+    content:"NAGRIK AI • DEMO"; position:absolute; top:14px; right:-34px;
+    background:var(--marigold); color:var(--ink); font-family:'IBM Plex Mono';
+    font-size:10px; font-weight:500; letter-spacing:.08em;
+    transform:rotate(45deg); padding:3px 40px; box-shadow:0 2px 6px rgba(0,0,0,.15);
+  }
+  .device-head{
+    background:var(--ink); color:#fff; padding:16px 20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .device-head .dot{width:9px; height:9px; border-radius:50%; background:var(--marigold);}
+  .device-head span{font-weight:600; font-size:14px;}
+  .device-body{height:400px; padding:18px 18px 0; overflow-y:auto; display:flex; flex-direction:column; gap:12px;}
+  .msg{max-width:78%; padding:11px 14px; border-radius:14px; font-size:13.5px; line-height:1.45;}
+  .msg.user{align-self:flex-end; background:var(--teal); color:#fff; border-bottom-right-radius:4px;}
+  .msg.bot{align-self:flex-start; background:var(--paper); border:1px solid var(--line); border-bottom-left-radius:4px;}
+  .msg.bot.stamped{position:relative; padding-left:44px;}
+  .msg.bot.stamped .stampicon{
+    position:absolute; left:10px; top:11px; width:26px; height:26px; border-radius:50%;
+    border:2px dashed var(--marigold-deep); display:flex; align-items:center; justify-content:center;
+    font-size:12px; color:var(--marigold-deep); font-weight:700; font-family:'IBM Plex Mono';
+  }
+  .quick-replies{display:flex; flex-wrap:wrap; gap:8px; padding:14px 18px;}
+  .qr-btn{
+    background:#fff; border:1px solid var(--line); color:var(--ink);
+    font-size:12.5px; padding:8px 13px; border-radius:999px; cursor:pointer;
+    font-family:'IBM Plex Sans'; transition:.15s;
+  }
+  .qr-btn:hover{border-color:var(--teal); color:var(--teal);}
+  .device-input{
+    border-top:1px solid var(--line); padding:12px 16px; display:flex; gap:10px; align-items:center;
+  }
+  .device-input input{
+    flex:1; border:none; background:transparent; font-family:'IBM Plex Sans'; font-size:13.5px; outline:none; color:var(--muted);
+  }
+
+  /* ---------- Section shared ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:600px; margin-bottom:48px;}
+  .section-head h2{font-size:34px; color:var(--ink); font-weight:600; margin-top:10px;}
+  .section-head p{color:var(--muted); font-size:15px; margin-top:14px; line-height:1.6;}
+
+  /* ---------- Problem strip ---------- */
+  .problem{background:var(--ink); color:#fff;}
+  .problem .section-head h2{color:#fff;}
+  .problem .section-head p{color:#9FB4C4;}
+  .problem-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,0.12); border-radius:16px; overflow:hidden;}
+  .problem-cell{background:var(--ink-soft); padding:30px 26px;}
+  .problem-cell .num{font-family:'IBM Plex Mono'; font-size:12px; color:var(--marigold); margin-bottom:14px; display:block;}
+  .problem-cell h3{font-size:17px; color:#fff; font-weight:600; font-family:'IBM Plex Sans'; margin-bottom:8px;}
+  .problem-cell p{font-size:13px; color:#A9BECC; line-height:1.55; margin:0;}
+
+  /* ---------- How it works ---------- */
+  .flow{display:flex; gap:0; align-items:flex-start; position:relative;}
+  .flow::before{content:""; position:absolute; top:26px; left:26px; right:26px; height:1px; background:var(--line);}
+  .flow-step{flex:1; text-align:center; position:relative; padding:0 10px;}
+  .flow-step .circle{
+    width:52px; height:52px; border-radius:50%; background:var(--paper-2); border:1.5px solid var(--ink);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 18px; position:relative; z-index:2;
+    font-family:'Fraunces', serif; font-weight:600; color:var(--ink); font-size:18px;
+  }
+  .flow-step h3{font-size:14.5px; font-weight:600; font-family:'IBM Plex Sans'; margin-bottom:8px;}
+  .flow-step p{font-size:12.5px; color:var(--muted); line-height:1.5; margin:0;}
+
+  /* ---------- Features ---------- */
+  .feat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .feat-card{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 24px;
+  }
+  .feat-card .ic{
+    width:44px; height:44px; border-radius:10px; background:var(--teal); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:19px; margin-bottom:16px;
+  }
+  .feat-card h3{font-size:16px; font-weight:600; font-family:'IBM Plex Sans'; margin-bottom:8px;}
+  .feat-card p{font-size:13px; color:var(--muted); line-height:1.55; margin:0;}
+
+  /* ---------- CTA footer ---------- */
+  footer{background:var(--ink); color:#fff; padding:70px 0 40px;}
+  .foot-top{display:flex; justify-content:space-between; align-items:center; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,0.14);}
+  .foot-top h2{color:#fff; font-size:30px; max-width:480px;}
+  .foot-bottom{display:flex; justify-content:space-between; padding-top:26px; font-size:12.5px; color:#8299AA;}
+
+  @media (max-width:880px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .problem-grid{grid-template-columns:repeat(2,1fr);}
+    .feat-grid{grid-template-columns:1fr 1fr;}
+    .flow{flex-direction:column; gap:26px;}
+    .flow::before{display:none;}
+    .navlinks{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="seal">न</span> Nagrik AI</div>
+    <div class="navlinks">
+      <a href="#problem">The Problem</a>
+      <a href="#how">How it Works</a>
+      <a href="#features">Features</a>
+      <a href="#demo">Live Demo</a>
+    </div>
+    <a class="cta-btn marigold" href="#demo">Try the Demo</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">GenAI for Civic Services</span>
+      <h1>Your government,<br><em>finally understood.</em></h1>
+      <p class="lede">Nagrik AI is a conversational companion that guides citizens to the right service, reports public issues in seconds, and follows up until they're resolved — in their own language.</p>
+      <div class="hero-actions">
+        <a class="cta-btn" href="#demo">Open the chat demo</a>
+        <a class="link-btn" href="#how">See how it works ↓</a>
+      </div>
+      <div class="stat-row">
+        <div><b>10+</b><span>regional languages</span></div>
+        <div><b>24/7</b><span>always-on assistant</span></div>
+        <div><b>&lt;2 min</b><span>to report an issue</span></div>
+      </div>
+    </div>
+
+    <div class="device">
+      <div class="device-head"><span class="dot"></span><span>Nagrik AI Assistant</span></div>
+      <div class="device-body" id="chatBody">
+        <div class="msg bot">Namaskar 🙏 I'm your Nagrik AI companion. Ask me about a government service, or report a public issue.</div>
+      </div>
+      <div class="quick-replies" id="quickReplies">
+        <button class="qr-btn" data-msg="pension">Apply for old-age pension</button>
+        <button class="qr-btn" data-msg="streetlight">Report a broken streetlight</button>
+        <button class="qr-btn" data-msg="status">Track my complaint</button>
+      </div>
+      <div class="device-input"><input placeholder="Type a message… (demo is scripted)" disabled></div>
+    </div>
+  </div>
+</section>
+
+<section class="problem" id="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why this matters</span>
+      <h2>Getting help from the government still takes too long</h2>
+      <p>Four everyday frictions this project sets out to remove.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-cell"><span class="num">01</span><h3>Fragmented info</h3><p>Schemes and services scattered across dozens of department websites and offices.</p></div>
+      <div class="problem-cell"><span class="num">02</span><h3>Slow, manual process</h3><p>Long queues and repeat visits just to find the right form or office.</p></div>
+      <div class="problem-cell"><span class="num">03</span><h3>No follow-up</h3><p>Public issues get reported but rarely tracked through to resolution.</p></div>
+      <div class="problem-cell"><span class="num">04</span><h3>Language divide</h3><p>Portals assume English fluency and tech literacy most citizens don't have.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From a question to a resolved request</h2>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="circle">1</div><h3>Citizen asks</h3><p>Text, voice, or WhatsApp, in any language.</p></div>
+      <div class="flow-step"><div class="circle">2</div><h3>AI understands</h3><p>Retrieval-augmented reasoning finds the right policy.</p></div>
+      <div class="flow-step"><div class="circle">3</div><h3>Smart routing</h3><p>Matched to the correct scheme, form, or department.</p></div>
+      <div class="flow-step"><div class="circle">4</div><h3>Govt systems</h3><p>Connects to municipal and department APIs.</p></div>
+      <div class="flow-step"><div class="circle">5</div><h3>Resolved</h3><p>Citizen gets status updates until it's closed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Key features</span>
+      <h2>Built around what citizens actually need</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="ic">💬</div><h3>Conversational assistant</h3><p>Natural chat and voice, multilingual by default.</p></div>
+      <div class="feat-card"><div class="ic">🧭</div><h3>Smart service navigator</h3><p>Finds the right scheme or department automatically.</p></div>
+      <div class="feat-card"><div class="ic">📷</div><h3>Photo-based reporting</h3><p>Snap a photo, drop a pin, issue logged in seconds.</p></div>
+      <div class="feat-card"><div class="ic">📋</div><h3>Real-time tracking</h3><p>Every request and complaint tracked with live updates.</p></div>
+      <div class="feat-card"><div class="ic">🎯</div><h3>Personalized guidance</h3><p>Proactively surfaces benefits a citizen is eligible for.</p></div>
+      <div class="feat-card"><div class="ic">🎙️</div><h3>Voice-first design</h3><p>Works for low-literacy users via regional-language voice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Try it</span>
+      <h2>Click a prompt in the demo above</h2>
+      <p>This is a scripted front-end demo — in production, it's backed by an LLM with retrieval over real government scheme and municipal data.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <h2>Government that meets citizens where they are.</h2>
+      <a class="cta-btn marigold" href="#demo">Try the Demo</a>
+    </div>
+    <div class="foot-bottom">
+      <span>Nagrik AI — Hackathon Project</span>
+      <span>Built with GenAI for Civic Tech</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const chatBody = document.getElementById('chatBody');
+  const replies = document.getElementById('quickReplies');
+
+  const scripts = {
+    pension: [
+      { who:'user', text:'How do I apply for an old-age pension?' },
+      { who:'bot', text:"You're eligible! I've pre-filled the Assam Old-Age Pension form using your profile. Just confirm your bank details and I'll submit it for you." }
+    ],
+    streetlight: [
+      { who:'user', text:'[Photo attached] Streetlight near my house is broken' },
+      { who:'bot', text:'Reported to Silchar Municipal Board — Ticket #4821. I\'ll notify you as it progresses.', stamp:'NEW' }
+    ],
+    status: [
+      { who:'user', text:'Track my complaint #4821' },
+      { who:'bot', text:'Ticket #4821 is with the Electrical Division — assigned to a field technician. Expected resolution: 2 days.', stamp:'OPEN' }
+    ]
+  };
+
+  function addMsg(who, text, stamp){
+    const div = document.createElement('div');
+    div.className = 'msg ' + who + (stamp ? ' stamped' : '');
+    if(stamp){
+      div.innerHTML = '<span class="stampicon">'+stamp+'</span>' + text;
+    } else {
+      div.textContent = text;
+    }
+    chatBody.appendChild(div);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+
+  replies.addEventListener('click', (e) => {
+    const btn = e.target.closest('.qr-btn');
+    if(!btn) return;
+    const key = btn.dataset.msg;
+    const seq = scripts[key];
+    if(!seq) return;
+    let delay = 0;
+    seq.forEach((step) => {
+      delay += step.who === 'user' ? 100 : 700;
+      setTimeout(() => addMsg(step.who, step.text, step.stamp), delay);
+    });
+  });
+</script>
+
+</body>
+</html>
